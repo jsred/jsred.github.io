@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Julian Suarez</title>
+    <meta name="description" content="Julian Suarez, desarrollador de software uruguayo.">
+    <meta name="theme-color" content="#f4f1ea">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      (function () {
+        var lang = "es";
+        var saved = null;
+        try {
+          saved = localStorage.getItem("jsred.lang");
+        } catch (e) {}
+        var preferred =
+          (navigator.languages && navigator.languages[0]) ||
+          navigator.language ||
+          "";
+        preferred = preferred.toLowerCase();
+        if (saved === "en" || saved === "es") lang = saved;
+        else if (preferred === "en" || preferred.indexOf("en-") === 0) lang = "en";
+        document.documentElement.lang = lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido" data-lang="es">Saltar al contenido</a>
+    <a class="skip" href="#contenido" data-lang="en">Skip to content</a>
+    <div class="page">
+      <header>
+        <p class="domain">jsred.dev</p>
+        <fieldset class="lang">
+          <legend id="lang-legend">Idioma</legend>
+          <input type="radio" name="lang" id="lang-es" value="es">
+          <label for="lang-es">ES</label>
+          <span class="sep" aria-hidden="true">/</span>
+          <input type="radio" name="lang" id="lang-en" value="en">
+          <label for="lang-en">EN</label>
+        </fieldset>
+      </header>
+      <main id="contenido">
+        <h1>Julian Suarez</h1>
+        <div data-lang="es" lang="es">
+          <p>Desarrollador de software uruguayo.</p>
+          <p>El código público está en <a href="https://github.com/jsred" rel="me">github.com/jsred</a>.</p>
+        </div>
+        <div data-lang="en" lang="en">
+          <p>Uruguayan software developer.</p>
+          <p>Public code is on <a href="https://github.com/jsred" rel="me">github.com/jsred</a>.</p>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var legend = document.getElementById("lang-legend");
+        var description = document.querySelector('meta[name="description"]');
+        var es = document.getElementById("lang-es");
+        var en = document.getElementById("lang-en");
+        var copy = {
+          es: {
+            legend: "Idioma",
+            description: "Julian Suarez, desarrollador de software uruguayo."
+          },
+          en: {
+            legend: "Language",
+            description: "Julian Suarez, Uruguayan software developer."
+          }
+        };
+
+        function apply(lang, persist) {
+          if (lang !== "en" && lang !== "es") lang = "es";
+          root.lang = lang;
+          es.checked = lang === "es";
+          en.checked = lang === "en";
+          legend.textContent = copy[lang].legend;
+          description.setAttribute("content", copy[lang].description);
+          if (persist) {
+            try {
+              localStorage.setItem("jsred.lang", lang);
+            } catch (e) {}
+          }
+        }
+
+        apply(root.lang, false);
+        es.addEventListener("change", function () {
+          if (es.checked) apply("es", true);
+        });
+        en.addEventListener("change", function () {
+          if (en.checked) apply("en", true);
+        });
+      })();
+    </script>
+  </body>
+</html>
