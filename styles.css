@@ -178,60 +178,109 @@ h1 {
   height: auto;
   aspect-ratio: 840 / 680;
   justify-self: center;
+  isolation: isolate;
+}
+
+.aura button {
   padding: 0;
-  border: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
   background: none;
   cursor: pointer;
-  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 }
 
-.aura img {
+.show-moves, .knot, #stage {
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.show-moves svg {
   position: absolute;
-  height: auto;
-  transition: opacity 450ms ease, transform 500ms ease;
-  mask-image: radial-gradient(ellipse closest-side, black 80%, transparent 100%);
+  bottom: 10%;
+  right: 11%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #414042;
+  padding: 10px;
+  color: var(--ink);
+  background: #161518;
+}
+
+.show-moves:is(:hover, :focus-visible) svg {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .knot {
+  transition: transform 500ms ease;
+  mask-image: radial-gradient(ellipse closest-side, black 80%, transparent 100%);
+}
+
+#stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+}
+
+#stage canvas {
   width: 100%;
-  inset: 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
 }
 
-.six, .seven {
-  width: 68%;
-  top: 16%;
-  opacity: 0;
-  mix-blend-mode: lighten;
+#stage > button {
+  position: absolute;
+  top: 1%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
 }
 
-.six { left: 0; }
-.seven { right: 0; }
+.playback { left: 4%; }
+.close { right: 4%; }
+.playback.paused .pause, .playback:not(.paused) .play { display: none; }
 
-.aura[aria-pressed="true"] .knot {
-  opacity: 0;
-  transform: scale(0.84);
+.moves {
+  display: flex;
+  padding: 3px;
+  border-radius: 2rem;
+  border: 1px solid var(--line);
+  background: #131314;
+  max-width: 100%;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
 }
 
-.aura[aria-pressed="true"] :is(.six, .seven) {
-  opacity: 1;
+.moves button {
+  min-width: 40px;
+  padding-inline: clamp(0.5rem, 1.2vw, 1.125rem);
+  min-height: 40px;
+  border-radius: 2rem;
+  font-weight: 550;
+  color: #c0bfbc;
+  white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .aura[aria-pressed="true"] .six {
-    animation: seesaw 860ms ease-in-out 3;
-  }
+.moves button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #180b06;
+}
 
-  .aura[aria-pressed="true"] .seven {
-    animation: seesaw 860ms ease-in-out 3 reverse;
-  }
+#stage button:hover {
+  color: var(--ink);
+  background: #302d2c;
+}
 
-  @keyframes seesaw {
-    0%, 100% { transform: translateY(0); }
-    25% { transform: translateY(-9%) rotate(-5deg); }
-    75% { transform: translateY(9%) rotate(5deg); }
-  }
+#stage .moves button[aria-pressed="true"]:hover {
+  background: #ff826b;
+  color: #180b06;
 }
 
 .apps h2 {

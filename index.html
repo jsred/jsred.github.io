@@ -64,14 +64,42 @@
               </a>
             </div>
           </div>
-          <button class="aura" type="button" aria-pressed="false" hidden>
-            <span class="sr-only" data-lang="es">Mostrar 6 y 7</span>
-            <span class="sr-only" data-lang="en">Show 6 and 7</span>
-            <img class="knot" src="art/aura.webp" width="1680" height="1360" alt="" fetchpriority="high">
-            <img class="six" src="art/six.webp" width="714" height="578" alt="">
-            <img class="seven" src="art/seven.webp" width="714" height="578" alt="">
-          </button>
-          <noscript><img class="aura" src="art/aura.webp" width="1680" height="1360" alt=""></noscript>
+          <div class="aura">
+            <button class="show-moves" type="button" hidden aria-controls="stage" aria-expanded="false">
+              <span class="sr-only" data-lang="es">Ver animaciones de Tung Tung Tung Sahur</span>
+              <span class="sr-only" data-lang="en">Show Tung Tung Tung Sahur animations</span>
+              <img class="knot" src="art/aura.webp" width="1680" height="1360" alt="" fetchpriority="high">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2l12 8-12 8z"/></svg>
+            </button>
+            <noscript><img class="knot" src="art/aura.webp" width="1680" height="1360" alt=""></noscript>
+            <div id="stage" hidden>
+              <canvas aria-hidden="true"></canvas>
+              <button type="button" class="playback">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/>
+                  <path class="play" d="M5 2l12 8-12 8z"/>
+                </svg>
+                <span class="sr-only pause" data-lang="es">Pausar</span>
+                <span class="sr-only pause" data-lang="en">Pause</span>
+                <span class="sr-only play" data-lang="es">Reproducir</span>
+                <span class="sr-only play" data-lang="en">Play</span>
+              </button>
+              <button type="button" class="close">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 4l12 12M16 4 4 16"/>
+                </svg>
+                <span class="sr-only" data-lang="es">Cerrar animaciones</span>
+                <span class="sr-only" data-lang="en">Close animations</span>
+              </button>
+              <div class="moves">
+                <button type="button">6 7</button>
+                <button type="button">Piñata</button>
+                <button type="button">Dab</button>
+                <button type="button">Floss</button>
+                <button type="button">Mewing</button>
+              </div>
+            </div>
+          </div>
         </div>
         <section class="apps" id="apps" aria-labelledby="apps-title">
           <h2 id="apps-title" lang="en">My apps</h2>
@@ -148,19 +176,6 @@
           }
         }
 
-        var aura = document.querySelector(".aura");
-        aura.hidden = false;
-        function toggleAura() {
-          aura.setAttribute("aria-pressed", aura.getAttribute("aria-pressed") !== "true");
-        }
-        aura.addEventListener("click", toggleAura);
-        var lastSix = -Infinity;
-        document.addEventListener("keydown", function (event) {
-          if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
-          if (event.key === "7" && event.timeStamp - lastSix < 1500) toggleAura();
-          lastSix = event.key === "6" ? event.timeStamp : -Infinity;
-        });
-
         apply(root.lang, false);
         es.addEventListener("change", function () {
           if (es.checked) apply("es", true);
@@ -170,5 +185,6 @@
         });
       })();
     </script>
+    <script src="mascot.js"></script>
   </body>
 </html>
