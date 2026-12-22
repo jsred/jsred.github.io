@@ -78,11 +78,93 @@
     'Q217 424 208 423 L187 420 Q178 419 184 412 C193 402 212 406 219 382Z'
   );
 
+  // A single carved surface projects beyond the edges of the trunk.
+  const jawline = new Path2D(
+    'M201 106 Q211 116 224 115 Q241 137 259 115 Q276 116 285 106 ' +
+    'L289 141 Q289 147 284 151 L262 175 Q258 180 252 180 L232 180 ' +
+    'Q226 180 222 175 L201 152 Q196 147 197 140Z'
+  );
+
+  function shade(x,y,w,h,color) {
+    transform(x,y);
+    ctx.scale(w,h);
+    const fade = ctx.createRadialGradient(0,0,0,0,0,1);
+    fade.addColorStop(0,color);
+    fade.addColorStop(1,color.slice(0,7)+'00');
+    ctx.fillStyle = fade;
+    ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
+  }
+
+  // Fade the original cheek texture into the jaw without a visible seam.
+  let cheeks;
+  function cheekTexture() {
+    if (cheeks) return cheeks;
+    cheeks = document.createElement('canvas');
+    cheeks.width = 84;
+    cheeks.height = 20;
+    const layer = cheeks.getContext('2d');
+    layer.drawImage(portrait,201,106,84,20,0,0,84,20);
+    const mask = layer.createLinearGradient(0,4,0,20);
+    mask.addColorStop(0,'black');
+    mask.addColorStop(1,'transparent');
+    layer.globalCompositeOperation = 'destination-in';
+    layer.fillStyle = mask;
+    layer.fillRect(0,0,84,20);
+    return cheeks;
+  }
+
+  function chin(amount) {
+    transform(0,108);
+    ctx.scale(1,0.56+0.44*amount);
+    ctx.translate(0,-108);
+    ctx.globalAlpha = amount;
+    ctx.save();
+    ctx.shadowColor = '#240700ce';
+    ctx.shadowBlur = 9;
+    ctx.shadowOffsetY = 8;
+    paint(jawline, '#552006');
+    ctx.restore();
+    ctx.clip(jawline);
+    // Keep the vertical grain continuous across both planes of the chin.
+    ctx.drawImage(portrait,208,167,68,88,194,104,99,88);
+    paint(jawline,gradient(197,0,289,0,
+      ['#9c571d','#eda74d80','#ffcb7620','#df883825','#ab541d55','#88431469','#5b2d0c']));
+
+    ctx.drawImage(cheekTexture(),201,106);
+    // Hollow cheeks, shadow under the nose, and a closed mouth.
+    shade(241,125,20,6,'#3b10029e');
+    shade(212,129,12,15,'#682907b3');
+    shade(272,129,14,16,'#4e1b02d2');
+    shade(237,133,22,8,'#ffe39dba');
+    shade(241,146,16,6,'#591e02a6');
+    shade(240,141,16,4,'#ffd582');
+    shape('M224 137 Q234 132 241 135 Q248 132 260 137 Q246 142 224 137Z',
+      gradient(0,134,0,139,['#a8511a','#582007','#2b0e01']));
+    shape('M224 137 Q241 139 260 137',null,'#411500',1.3);
+
+    // Broad, angled jaw with a recessed cleft and rounded bevels.
+    shape('M197 131 L204 144 L226 165 Q229 169 234 169 H250 Q256 169 260 164 L283 141 L289 125 V183 H196Z',
+      gradient(0,132,0,181,['#63240930','#72330aa1','#522105ad','#301303']));
+    shade(239,160,29,16,'#ffc769');
+    shade(229,156,16,10,'#ffe1a0ad');
+    shade(253,157,12,8,'#ffca6985');
+    shade(242,163,5,9,'#7e360985');
+    shade(242,163,1.6,6,'#60220080');
+    shade(242,175,18,5,'#481605a1');
+    shape('M199 133 Q200 142 206 148 L221 162',null,
+      gradient(199,133,221,162,['#ffedac00','#ffdf87ce','#ffdb8500']),2.2);
+    shape('M264 162 L281 144 Q286 139 287 130',null,
+      gradient(265,161,286,132,['#ffc97600','#ffbb6cb3','#ffc87400']),1.6);
+    ctx.restore();
+  }
+
   // Rotate the trunk around the pelvis. All joint locations use this same pivot.
   function torso(x, y, roll, look, blink, jaw) {
     transform(x, y, roll);
     ctx.scale(1.16, 0.95);
     ctx.translate(-243,-276);
+    ctx.save();
     ctx.clip(trunk);
     ctx.drawImage(portrait, 0, 0);
     for (const eye of [220, 265]) {
@@ -102,27 +184,16 @@
       }
       if (blink > 0) {
         const lid = gradient(0,-14,0,14,['#6a2f10','#efa451','#873f14']);
+        if (jaw) ctx.rotate((eye<242 ? 1 : -1)*0.34*jaw);
         const edge = -15 + blink*16;
         const lower = 16 - blink*15;
-        shape(`M-15 -16 H15 V${edge} Q0 ${edge+6} -15 ${edge}Z`,lid);
+        shape(`M-15 -16 H15 V${edge} Q0 ${edge+6} -15 ${edge}Z`,lid,'#482107',0.8);
         shape(`M-15 16 H15 V${lower} Q0 ${lower+6} -15 ${lower}Z`,lid,'#4b1c08',1.8);
       }
       ctx.restore();
     }
-    if (jaw > 0) {
-      ctx.globalAlpha = jaw;
-      // The lower lip tightens, then a highlight follows the carved jawline.
-      shape('M206 123 Q244 154 280 120 L275 147 L254 168 Q243 172 230 168 L211 148Z',
-        gradient(0,122,0,170,['#77320800','#8c420cbd','#f4b962','#914415']));
-      ctx.shadowColor = '#381007a8';
-      ctx.shadowBlur = 8;
-      ctx.shadowOffsetY = 4;
-      shape('M209 128 L215 146 L233 163 Q242 167 253 162 L272 145 L277 127 L275 150 L255 170 Q242 175 230 170 L212 151Z',
-        gradient(208,134,278,149,['#713100','#9c4515','#5b240f','#301105']));
-      ctx.shadowColor = 'transparent';
-      shape('M214 143 L233 162 Q242 166 252 162 L271 145',null,'#ffcf83a6',1.2);
-      shape('M229 138 Q241 145 253 137',null,'#421b0e',1.8);
-    }
+    ctx.restore();
+    if (jaw > 0) chin(jaw);
     ctx.restore();
   }
 
@@ -398,13 +469,15 @@
         jaw = ramp(t,0.95,1.32);
         look = -sweep*(1-down);
         roll = -0.075*sweep;
+        blink = 0.38*jaw;
         const zoom = 1+0.82*shh;
         ctx.translate(320,20);
         ctx.scale(zoom,zoom);
         ctx.translate(-320,-20);
         left = [[x-67,281],'fist',0.2,[x-83,225]];
         right = [
-          [x+76*(1-hand)+hand*(5+49*sweep),277-hand*(99-17*sin(PI*sweep)+15*sweep)],
+          [x+76*(1-hand)+hand*(5+60*sweep),
+            277-hand*(99-44*jaw+36*sweep*sweep)],
           'point',-0.35*sweep,[x+91,222-hand*16]
         ];
         break;
@@ -412,7 +485,8 @@
     }
 
     function drawArm(s) {
-      const shoulder = [x+s*41*cos(roll)+105*sin(roll),y+s*41*sin(roll)-105*cos(roll)];
+      const shoulderHeight = 105 - jaw*26;
+      const shoulder = [x+s*41*cos(roll)+shoulderHeight*sin(roll),y+s*41*sin(roll)-shoulderHeight*cos(roll)];
       arm(s,shoulder,...(s<0 ? left : right));
     }
     for (const s of [-1,1]) {
@@ -430,8 +504,8 @@
       impact(last);
     }
     if (jaw>0.5) {
-      sparkle(x+35,y-119,11*sin(PI*clamp((t-1.9)/0.84)));
-      sparkle(x-48,y-123,8*sin(PI*clamp((t-2.21)/0.8)));
+      sparkle(x+39,y-120,11*sin(PI*clamp((t-1.9)/0.84)));
+      sparkle(x-49,y-120,8*sin(PI*clamp((t-2.21)/0.8)));
     }
     ctx.restore();
   }
