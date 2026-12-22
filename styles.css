@@ -66,7 +66,7 @@ a {
   text-decoration: none;
 }
 
-p, h1, h2, ul, fieldset {
+p, h1, ul, fieldset {
   margin: 0;
   padding: 0;
   border: none;
@@ -132,7 +132,7 @@ html[lang="en"] label[for="lang-en"] {
   justify-self: start;
 }
 
-h1, h2 {
+h1, .tabs {
   font-family: Instrument, "Times New Roman", serif;
   font-weight: 400;
   line-height: 1;
@@ -283,7 +283,7 @@ h1 {
   color: #180b06;
 }
 
-.apps h2 {
+.tabs {
   display: flex;
   align-items: center;
   gap: 1.5rem;
@@ -291,11 +291,25 @@ h1 {
   letter-spacing: -0.025em;
 }
 
-.apps h2::after {
+.tabs::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--line);
+}
+
+.tabs a {
+  padding-block: 0.4rem;
+  color: #8b8a89;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.28em;
+  white-space: nowrap;
+  transition: color 180ms;
+}
+
+.tabs a[aria-selected="true"] {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
 }
 
 .apps ul {
@@ -335,7 +349,39 @@ h1 {
   font-size: 0.975rem;
 }
 
+.games ul {
+  margin-top: 1.5rem;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.games li {
+  aspect-ratio: 1;
+  border-radius: 0.875rem;
+}
+
+.games li:empty {
+  border: 1px dashed #414042;
+  background: #131314;
+}
+
+.games a, .games img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.games img {
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
 @media (hover: hover) {
+  .tabs a:hover { color: var(--ink); }
+  .games a:hover img { transform: scale(1.06); }
   .aura:hover .knot { transform: scale(1.045); }
   .profiles a:hover { background: #19191a; border-color: #656567; }
   .apps a:hover img { transform: translateY(-3px) rotate(-5deg); }
@@ -382,6 +428,7 @@ a:focus-visible, button:focus-visible, .lang input:focus-visible + label {
     transform: translateX(-50%);
   }
   .apps ul { margin-top: 1.5rem; }
+  .games ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 34rem) {

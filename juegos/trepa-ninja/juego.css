@@ -1,0 +1,47 @@
+.game {
+  width: min(94%, 28rem, calc((100svh - 6rem) * 4 / 7));
+  min-width: 15rem;
+  margin: auto;
+  padding: 0.75rem 0;
+}
+
+#stage {
+  position: relative;
+  margin-top: 0.5rem;
+  aspect-ratio: 4 / 7;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#panel {
+  position: absolute;
+  inset: 0 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  background: rgb(11 11 12 / 72%);
+  text-align: center;
+  text-wrap: balance;
+}
+
+#title {
+  font: 2.5rem/1 Instrument, "Times New Roman", serif;
+  letter-spacing: -0.025em;
+}
+
+#detail { margin-bottom: 0.5rem; white-space: pre-line; }

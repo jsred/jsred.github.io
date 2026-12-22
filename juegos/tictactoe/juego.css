@@ -1,0 +1,117 @@
+.game {
+  width: min(88%, 28rem, 58svh);
+  min-width: 17rem;
+  margin: auto;
+  padding: clamp(1rem, 3svh, 2.5rem) 0;
+}
+
+.mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(0.75rem, 2svh, 1.5rem);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: #131314;
+}
+
+.mode label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border-radius: 2rem;
+  color: #c0bfbc;
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.mode label:has(:checked) {
+  background: #302d2c;
+  color: var(--ink);
+}
+
+.mode label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#status {
+  margin: clamp(0.75rem, 2.5svh, 1.75rem) 0;
+  font-size: 1.3125rem;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+#board button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: #161518;
+  color: var(--ink);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 180ms, opacity 180ms;
+}
+
+#board button:not([aria-disabled="true"]) { cursor: pointer; }
+
+#board svg {
+  width: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+#board .o { color: var(--accent); }
+#board.won button:not(.win) { opacity: 0.35; }
+#board .win { background: var(--ink); color: #180b06; }
+#board .win.o { background: var(--accent); }
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(0.75rem, 2.5svh, 1.5rem) 0;
+  text-align: center;
+}
+
+.score dt { color: var(--muted); font-size: 0.875rem; }
+
+.score dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.score .o dd { color: var(--accent); }
+
+#again { margin: auto; }
+#again.waiting { visibility: hidden; }
+
+@media (hover: hover) {
+  #board button:not([aria-disabled="true"]):hover { background: #242226; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #board path {
+    stroke-dasharray: 1;
+    animation: draw 220ms ease-out;
+  }
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+  }
+}

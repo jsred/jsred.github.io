@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tic tac toe · Julian Suarez</title>
+    <meta name="description" content="Tic tac toe contra la máquina o de a dos.">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="icono.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="juego.css">
+    <script src="../../lang.js"></script>
+  </head>
+  <body>
+    <div class="game">
+      <header>
+        <a class="back" href="../../#juegos">
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>
+          <span data-lang="es">Juegos</span>
+          <span data-lang="en">Games</span>
+        </a>
+        <h1>Tic tac toe</h1>
+      </header>
+      <main>
+        <fieldset class="mode">
+          <legend class="sr-only"><span data-lang="es">Modo de juego</span><span data-lang="en">Game mode</span></legend>
+          <label>
+            <input class="sr-only" type="radio" name="mode" value="solo" checked autocomplete="off">
+            <span data-lang="es">Contra la máquina</span><span data-lang="en">Vs. computer</span>
+          </label>
+          <label>
+            <input class="sr-only" type="radio" name="mode" value="duo" autocomplete="off">
+            <span data-lang="es">Dos jugadores</span><span data-lang="en">Two players</span>
+          </label>
+        </fieldset>
+        <p id="status" role="status"></p>
+        <div id="board"></div>
+        <dl class="score">
+          <div class="x"><dt id="name-x"></dt><dd id="score-x">0</dd></div>
+          <div><dt><span data-lang="es">Empates</span><span data-lang="en">Draws</span></dt><dd id="score-draw">0</dd></div>
+          <div class="o"><dt id="name-o"></dt><dd id="score-o">0</dd></div>
+        </dl>
+        <button id="again" class="primary" type="button">
+          <span data-lang="es">Jugar otra vez</span><span data-lang="en">Play again</span>
+        </button>
+      </main>
+    </div>
+    <script src="juego.js"></script>
+  </body>
+</html>

@@ -8,23 +8,7 @@
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <script>
-      (function () {
-        var lang = "es";
-        var saved = null;
-        try {
-          saved = localStorage.getItem("jsred.lang");
-        } catch (e) {}
-        var preferred =
-          (navigator.languages && navigator.languages[0]) ||
-          navigator.language ||
-          "";
-        preferred = preferred.toLowerCase();
-        if (saved === "en" || saved === "es") lang = saved;
-        else if (preferred === "en" || preferred.indexOf("en-") === 0) lang = "en";
-        document.documentElement.lang = lang;
-      })();
-    </script>
+    <script src="lang.js"></script>
   </head>
   <body>
     <a class="skip" href="#contenido" data-lang="es">Saltar al contenido</a>
@@ -101,8 +85,11 @@
             </div>
           </div>
         </div>
-        <section class="apps" id="apps" aria-labelledby="apps-title">
-          <h2 id="apps-title" lang="en">My apps</h2>
+        <div class="tabs" role="tablist" lang="en">
+          <a role="tab" id="tab-apps" href="#apps" aria-controls="apps" aria-selected="true">My apps</a>
+          <a role="tab" id="tab-juegos" href="#juegos" aria-controls="juegos" aria-selected="false">My games</a>
+        </div>
+        <section class="apps" id="apps" role="tabpanel" aria-labelledby="tab-apps">
           <ul role="list">
             <li>
               <a href="https://github.com/jsred/compas">
@@ -140,6 +127,27 @@
                 <span data-lang="en">Check CPU, memory, disk and network usage.</span>
               </a>
             </li>
+          </ul>
+        </section>
+        <section class="games" id="juegos" role="tabpanel" aria-labelledby="tab-juegos">
+          <!-- Cada juego ocupa un espacio: <li><a href="juegos/nombre/"><img src="juegos/nombre/icono.svg" alt="Nombre"></a></li> -->
+          <ul role="list">
+            <li><a href="juegos/trepa-ninja/"><img src="juegos/trepa-ninja/icono.svg" width="160" height="160" alt="Trepa ninja"></a></li>
+            <li><a href="juegos/tictactoe/"><img src="juegos/tictactoe/icono.svg" width="160" height="160" alt="Tic tac toe"></a></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
+            <li aria-hidden="true"></li>
           </ul>
         </section>
       </main>
@@ -183,6 +191,49 @@
         en.addEventListener("change", function () {
           if (en.checked) apply("en", true);
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+        function select(tab) {
+          tabs.forEach(function (item) {
+            var active = item === tab;
+            item.setAttribute("aria-selected", active);
+            item.tabIndex = active ? 0 : -1;
+            document.querySelector(item.hash).hidden = !active;
+          });
+        }
+
+        function fromHash() {
+          var tab = tabs.find(function (item) { return item.hash === location.hash; });
+          if (tab) select(tab);
+        }
+
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            select(tab);
+            history.replaceState(null, "", tab.hash);
+          });
+          tab.addEventListener("keydown", function (event) {
+            if (event.key === " ") {
+              event.preventDefault();
+              tab.click();
+            } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              var next = tabs[(i + 1) % tabs.length];
+              next.focus();
+              next.click();
+            }
+          });
+        });
+
+        select(tabs[0]);
+        fromHash();
+        window.addEventListener("hashchange", fromHash);
       })();
     </script>
     <script src="mascot.js"></script>

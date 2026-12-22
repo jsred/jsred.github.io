@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const files = ["index.html", "styles.css", "mascot.js", "favicon.svg", "apps", "art", "fonts", "CNAME", ".nojekyll"];
+const files = ["index.html", "styles.css", "lang.js", "mascot.js", "favicon.svg", "apps", "art", "fonts", "juegos", "CNAME", ".nojekyll"];
 
 const cname = (await readFile(join(root, "CNAME"), "utf8")).trim();
 if (cname !== "jsred.dev") {
