@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const files = ["index.html", "styles.css", "favicon.svg", "CNAME", ".nojekyll"];
+const files = ["index.html", "styles.css", "favicon.svg", "apps", "art", "fonts", "CNAME", ".nojekyll"];
 
 const cname = (await readFile(join(root, "CNAME"), "utf8")).trim();
 if (cname !== "jsred.dev") {
@@ -16,9 +16,8 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
 for (const file of files) {
-  await cp(join(root, file), join(dist, file));
+  await cp(join(root, file), join(dist, file), { recursive: true });
 }
-await cp(join(root, "apps"), join(dist, "apps"), { recursive: true });
 
 const built = (await readFile(join(dist, "CNAME"), "utf8")).trim();
 if (built !== "jsred.dev") {

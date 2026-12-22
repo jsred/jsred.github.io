@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Julian Suarez</title>
-    <meta name="description" content="Julian Suarez, desarrollador de software uruguayo.">
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="description" content="Julian Suarez, desarrollador de software.">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script>
@@ -31,7 +31,7 @@
     <a class="skip" href="#contenido" data-lang="en">Skip to content</a>
     <div class="page">
       <header>
-        <p class="domain">jsred.dev</p>
+        <p class="domain"><img src="favicon.svg" width="32" height="32" alt="">jsred.dev</p>
         <fieldset class="lang">
           <legend id="lang-legend">Idioma</legend>
           <input type="radio" name="lang" id="lang-es" value="es">
@@ -42,63 +42,67 @@
         </fieldset>
       </header>
       <main id="contenido">
-        <h1>Julian Suarez</h1>
-        <div data-lang="es" lang="es">
-          <p>Desarrollador de software uruguayo.</p>
-          <p>El código público está en <a href="https://github.com/jsred" rel="me">github.com/jsred</a>.</p>
-        </div>
-        <div data-lang="en" lang="en">
-          <p>Uruguayan software developer.</p>
-          <p>Public code is on <a href="https://github.com/jsred" rel="me">github.com/jsred</a>.</p>
+        <div class="hero">
+          <div class="intro">
+            <h1>Julian <em>Suarez</em></h1>
+            <p data-lang="es">Desarrollador de software</p>
+            <p data-lang="en">Software developer</p>
+            <a class="github" href="https://github.com/jsred" rel="me">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.11.8-.25.8-.56v-2.18c-3.27.72-3.95-1.39-3.95-1.39-.53-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.74 1.27 3.41.97.11-.76.41-1.27.75-1.57-2.61-.3-5.35-1.3-5.35-5.8 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.23 1.2a11.2 11.2 0 0 1 5.88 0c2.24-1.52 3.22-1.2 3.22-1.2.65 1.62.25 2.82.13 3.12a4.55 4.55 0 0 1 1.21 3.15c0 4.51-2.75 5.5-5.36 5.8.42.36.79 1.08.79 2.18v3.22c0 .31.21.68.81.56A11.7 11.7 0 0 0 12 .6Z"/>
+              </svg>
+              GitHub
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                <path id="arrow" d="M3 13 13 3M3 3h10v10"/>
+              </svg>
+            </a>
+          </div>
+          <button class="aura" type="button" aria-pressed="false" hidden>
+            <span class="sr-only" data-lang="es">Mostrar 6 y 7</span>
+            <span class="sr-only" data-lang="en">Show 6 and 7</span>
+            <img class="knot" src="art/aura.webp" width="1680" height="1360" alt="" fetchpriority="high">
+            <img class="six" src="art/six.webp" width="714" height="578" alt="">
+            <img class="seven" src="art/seven.webp" width="714" height="578" alt="">
+          </button>
+          <noscript><img class="aura" src="art/aura.webp" width="1680" height="1360" alt=""></noscript>
         </div>
         <section class="apps" id="apps" aria-labelledby="apps-title">
-          <h2 id="apps-title">
-            <span data-lang="es">Mis apps para Mac</span>
-            <span data-lang="en">My Mac apps</span>
-          </h2>
+          <h2 id="apps-title" lang="en">My apps</h2>
           <ul role="list">
             <li>
               <a href="https://github.com/jsred/compas">
                 <img src="apps/compas.png" width="56" height="56" alt="">
-                <span>
-                  <strong>Compás</strong>
-                  <span data-lang="es">Controlá Spotify desde la barra de menús.</span>
-                  <span data-lang="en">Control Spotify from the menu bar.</span>
-                </span>
-                <span aria-hidden="true">↗</span>
+                <strong>Compás</strong>
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><use href="#arrow"/></svg>
+                <span data-lang="es">Controlá Spotify desde la barra de menús.</span>
+                <span data-lang="en">Control Spotify from the menu bar.</span>
               </a>
             </li>
             <li>
               <a href="https://github.com/jsred/minuto">
                 <img src="apps/minuto.png" width="56" height="56" alt="">
-                <span>
-                  <strong>Minuto</strong>
-                  <span data-lang="es">Mirá cuánto falta para tu próxima reunión y entrá con un clic.</span>
-                  <span data-lang="en">See when your next meeting starts and join with one click.</span>
-                </span>
-                <span aria-hidden="true">↗</span>
+                <strong>Minuto</strong>
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><use href="#arrow"/></svg>
+                <span data-lang="es">Entrá a tu próxima reunión con un clic.</span>
+                <span data-lang="en">Join your next meeting with one click.</span>
               </a>
             </li>
             <li>
               <a href="https://github.com/jsred/cerrojo">
                 <img src="apps/cerrojo.svg" width="56" height="56" alt="">
-                <span>
-                  <strong>Cerrojo</strong>
-                  <span data-lang="es">Buscá y copiá contraseñas de Bitwarden con el teclado.</span>
-                  <span data-lang="en">Find and copy Bitwarden passwords using the keyboard.</span>
-                </span>
-                <span aria-hidden="true">↗</span>
+                <strong>Cerrojo</strong>
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><use href="#arrow"/></svg>
+                <span data-lang="es">Buscá y copiá contraseñas de Bitwarden.</span>
+                <span data-lang="en">Find and copy Bitwarden passwords.</span>
               </a>
             </li>
             <li>
               <a href="https://github.com/jsred/pulso">
                 <img src="apps/pulso.png" width="56" height="56" alt="">
-                <span>
-                  <strong>Pulso</strong>
-                  <span data-lang="es">Consultá el uso de CPU, memoria, disco y red.</span>
-                  <span data-lang="en">Check CPU, memory, disk and network usage.</span>
-                </span>
-                <span aria-hidden="true">↗</span>
+                <strong>Pulso</strong>
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><use href="#arrow"/></svg>
+                <span data-lang="es">Consultá el uso de CPU, memoria, disco y red.</span>
+                <span data-lang="en">Check CPU, memory, disk and network usage.</span>
               </a>
             </li>
           </ul>
@@ -115,11 +119,11 @@
         var copy = {
           es: {
             legend: "Idioma",
-            description: "Julian Suarez, desarrollador de software uruguayo."
+            description: "Julian Suarez, desarrollador de software."
           },
           en: {
             legend: "Language",
-            description: "Julian Suarez, Uruguayan software developer."
+            description: "Julian Suarez, software developer."
           }
         };
 
@@ -136,6 +140,19 @@
             } catch (e) {}
           }
         }
+
+        var aura = document.querySelector(".aura");
+        aura.hidden = false;
+        function toggleAura() {
+          aura.setAttribute("aria-pressed", aura.getAttribute("aria-pressed") !== "true");
+        }
+        aura.addEventListener("click", toggleAura);
+        var lastSix = -Infinity;
+        document.addEventListener("keydown", function (event) {
+          if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+          if (event.key === "7" && event.timeStamp - lastSix < 1500) toggleAura();
+          lastSix = event.key === "6" ? event.timeStamp : -Infinity;
+        });
 
         apply(root.lang, false);
         es.addEventListener("change", function () {
