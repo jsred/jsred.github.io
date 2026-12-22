@@ -18,6 +18,7 @@ await mkdir(dist, { recursive: true });
 for (const file of files) {
   await cp(join(root, file), join(dist, file));
 }
+await cp(join(root, "apps"), join(dist, "apps"), { recursive: true });
 
 const built = (await readFile(join(dist, "CNAME"), "utf8")).trim();
 if (built !== "jsred.dev") {
