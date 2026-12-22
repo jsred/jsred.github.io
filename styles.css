@@ -11,13 +11,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Instrument;
-  src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --bg: #0b0b0c;
@@ -150,10 +143,6 @@ h1 {
   letter-spacing: -0.04em;
   word-spacing: 0.035em;
   margin-left: -0.015em;
-}
-
-h1 em {
-  font-weight: inherit;
 }
 
 .profiles {
