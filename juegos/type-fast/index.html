@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Type Fast · Julian Suarez</title>
+    <meta name="description" content="Escribí las palabras antes de que se escapen. Cada vez más rápido.">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="icono.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="../arcade.css">
+    <link rel="stylesheet" href="juego.css">
+    <script src="../../lang.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido"><span data-lang="es">Saltar al juego</span><span data-lang="en">Skip to game</span></a>
+    <div class="game arcade">
+      <header>
+        <a class="back" href="../../#juegos">
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>
+          <span data-lang="es">Juegos</span><span data-lang="en">Games</span>
+        </a>
+        <h1>Type Fast</h1>
+      </header>
+      <main id="contenido">
+        <p class="intro-copy"><span data-lang="es">Que las palabras no se te escapen.</span><span data-lang="en">Don’t let the words get away.</span></p>
+        <dl class="stats">
+          <div><dt><span data-lang="es">Puntos</span><span data-lang="en">Score</span></dt><dd id="score">0</dd></div>          <div><dt><span data-lang="es">Racha</span><span data-lang="en">Streak</span></dt><dd id="streak">0</dd></div>          <div><dt><span data-lang="es">Nivel</span><span data-lang="en">Level</span></dt><dd id="level">1</dd></div>          <div><dt><span data-lang="es">Vidas</span><span data-lang="en">Lives</span></dt><dd id="lives">3</dd></div>
+        </dl>
+        <div id="track"><span id="word" aria-live="polite" aria-atomic="true">…</span></div>
+        <div class="time-rail" aria-hidden="true"><div id="remaining"></div></div>
+        <label class="typing-label" for="typing"><span data-lang="es">Escribí la palabra</span><span data-lang="en">Type the word</span></label>
+        <input id="typing" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" disabled aria-describedby="typing-hint">
+        <p id="typing-hint" class="hint"><span data-lang="es">Se envía al completarla. Cada 5 aciertos, más velocidad. Tres palabras perdidas y termina el juego.</span><span data-lang="en">Words submit automatically. Speed increases every 5 hits. Miss three words and the game ends.</span></p>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <div class="actions">
+          <button id="start" class="primary" type="button" ><span data-lang="es">Empezar</span><span data-lang="en">Start</span></button>
+          <button id="pause" class="secondary" type="button" hidden><span data-lang="es">Pausar</span><span data-lang="en">Pause</span></button>
+        </div>
+      </main>
+      <noscript><p><span data-lang="es">Activá JavaScript para jugar.</span><span data-lang="en">Enable JavaScript to play.</span></p></noscript>
+    </div>
+    <script type="module" src="juego.js"></script>
+  </body>
+</html>

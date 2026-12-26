@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sudoku · Julian Suarez</title>
+    <meta name="description" content="1000 tableros de Sudoku 9×9 con solución única, tres dificultades y notas.">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="icono.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="../arcade.css">
+    <link rel="stylesheet" href="juego.css">
+    <script src="../../lang.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido"><span data-lang="es">Saltar al juego</span><span data-lang="en">Skip to game</span></a>
+    <div class="game arcade">
+      <header>
+        <a class="back" href="../../#juegos">
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>
+          <span data-lang="es">Juegos</span><span data-lang="en">Games</span>
+        </a>
+        <h1>Sudoku</h1>
+      </header>
+      <main id="contenido">
+        <p class="intro-copy"><span data-lang="es">Del 1 al 9, sin repetir en cada fila, columna y bloque.</span><span data-lang="en">One to nine, once per row, column and box.</span></p>
+        <p id="puzzle-id" class="hint"></p>
+        <div class="difficulty">
+          <label for="difficulty"><span data-lang="es">Dificultad</span><span data-lang="en">Difficulty</span></label>
+          <select id="difficulty" autocomplete="off">
+            <option value="easy" data-lang="es">Fácil</option><option value="easy" data-lang="en">Easy</option>
+            <option value="medium" data-lang="es" selected>Media</option><option value="medium" data-lang="en">Medium</option>
+            <option value="hard" data-lang="es">Difícil</option><option value="hard" data-lang="en">Hard</option>
+          </select>
+        </div>
+        <div id="board" role="group" aria-label="Sudoku 9 × 9" aria-describedby="sudoku-hint"></div>
+        <div id="numbers" role="group" aria-label="1–9"></div>
+        <div class="actions">
+          <button id="notes" class="secondary" type="button" aria-pressed="false"><span data-lang="es">Notas</span><span data-lang="en">Notes</span></button>
+          <button id="erase" class="secondary" type="button" ><span data-lang="es">Borrar</span><span data-lang="en">Erase</span></button>
+        </div>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <div class="actions">
+          <button id="restart" class="secondary" type="button" ><span data-lang="es">Reiniciar</span><span data-lang="en">Restart</span></button>
+          <button id="new" class="primary" type="button" ><span data-lang="es">Nuevo tablero</span><span data-lang="en">New puzzle</span></button>
+        </div>
+        <p id="sudoku-hint" class="hint"><span data-lang="es">Tocá una casilla y un número, o usá las flechas y el teclado. N activa las notas; Supr o ⌫ borra. Los conflictos se subrayan en rojo. Cada tablero tiene una única solución.</span><span data-lang="en">Tap a cell and a number, or use the arrow and number keys. N toggles notes; Delete or ⌫ erases. Conflicts are underlined in red. Every puzzle has exactly one solution.</span></p>
+      </main>
+      <noscript><p><span data-lang="es">Activá JavaScript para jugar.</span><span data-lang="en">Enable JavaScript to play.</span></p></noscript>
+    </div>
+    <script type="module" src="juego.js"></script>
+  </body>
+</html>

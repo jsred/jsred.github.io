@@ -1,0 +1,28 @@
+.arcade {
+  width: min(92%, 34rem);
+  margin: auto;
+  padding: clamp(1rem, 4svh, 2.5rem) 0 2rem;
+}
+
+.arcade header { gap: 1rem; }
+.arcade .intro-copy { margin: 1.5rem 0 1rem; color: var(--muted); text-wrap: pretty; }
+.arcade button, .arcade input, .arcade select { font: inherit; touch-action: manipulation; }
+.arcade button { -webkit-tap-highlight-color: transparent; }
+.arcade .secondary, .arcade select {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: #161518;
+  color: var(--ink);
+}
+.arcade .secondary { cursor: pointer; }
+.arcade .secondary[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.arcade .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+.arcade .status { min-height: 3rem; margin: 1rem 0; text-align: center; }
+.arcade .hint { color: var(--muted); font-size: 0.875rem; margin-top: 1rem; text-align: center; }
+.arcade .stats { display: flex; justify-content: space-around; gap: 0.5rem; margin: 1.25rem 0; text-align: center; }
+.arcade .stats dt { color: var(--muted); font-size: 0.875rem; }
+.arcade .stats dd { margin: 0; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.arcade input:focus-visible, .arcade select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .arcade .secondary:hover { background: #302d2c; } }

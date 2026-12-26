@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wordle · Julian Suarez</title>
+    <meta name="description" content="Adiviná una palabra de 5 letras en 6 intentos.">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="icono.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="../arcade.css">
+    <link rel="stylesheet" href="juego.css">
+    <script src="../../lang.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido"><span data-lang="es">Saltar al juego</span><span data-lang="en">Skip to game</span></a>
+    <div class="game arcade">
+      <header>
+        <a class="back" href="../../#juegos">
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>
+          <span data-lang="es">Juegos</span><span data-lang="en">Games</span>
+        </a>
+        <h1>Wordle</h1>
+      </header>
+      <main id="contenido">
+        <p class="intro-copy"><span data-lang="es">Cinco letras. Seis intentos. Una palabra.</span><span data-lang="en">Five letters. Six tries. One word.</span></p>
+        <div id="board" role="group" aria-label="Wordle"></div>
+        <div class="legend">
+          <span><i class="correct" aria-hidden="true"></i><span data-lang="es">En su lugar</span><span data-lang="en">Right place</span></span>
+          <span><i class="present" aria-hidden="true"></i><span data-lang="es">En otro lugar</span><span data-lang="en">Wrong place</span></span>
+          <span><i aria-hidden="true"></i><span data-lang="es">No aparece</span><span data-lang="en">Not in word</span></span>
+        </div>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <div id="keyboard" role="group" aria-label="Wordle keyboard"></div>
+        <div class="actions"><button id="again" class="primary" type="button" ><span data-lang="es">Jugar de nuevo</span><span data-lang="en">Play again</span></button></div>
+        <p class="hint"><span data-lang="es">Palabras en español de un diccionario local reducido. Podés omitir las tildes. Usá el teclado o tocá las letras.</span><span data-lang="en">English words from a small offline dictionary. Use your keyboard or tap the letters.</span></p>
+      </main>
+      <noscript><p><span data-lang="es">Activá JavaScript para jugar.</span><span data-lang="en">Enable JavaScript to play.</span></p></noscript>
+    </div>
+    <script type="module" src="juego.js"></script>
+  </body>
+</html>
